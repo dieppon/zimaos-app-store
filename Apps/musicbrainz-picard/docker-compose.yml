@@ -2,7 +2,7 @@ name: musicbrainz-picard
 
 services:
   musicbrainz-picard:
-    image: jlesage/musicbrainz-picard:v26.10.2@sha256:8156be84eb7d6835f7f9e324ed2e408b0e430505f9c7c7ce62dd658569c55a4a
+    image: jlesage/musicbrainz-picard:v26.12.2@sha256:8157a5489148609f9beb0870e82d5f02d2f43e46c3ff5744c7d38776106dc2b9
     container_name: musicbrainz-picard
     environment:
       - USER_ID=$PUID
@@ -84,12 +84,12 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  # Kept equal to the container image version (v26.10.2). If this app ever
+  # Kept equal to the container image version (v26.12.2). If this app ever
   # needs a store-only change with no new image, bump the patch position
-  # (e.g. 26.10.3) — a "+N" suffix is ignored by semver, and a 4-part version
+  # (e.g. 26.12.3) — a "+N" suffix is ignored by semver, and a 4-part version
   # is dropped from index.json by IceWhale's official builder.
-  version: "26.10.2"
-  update_at: "2026-10-18"
+  version: "26.12.2"
+  update_at: "2026-12-10"
   website: https://picard.musicbrainz.org
   repo: https://github.com/jlesage/docker-musicbrainz-picard
   docs: https://github.com/jlesage/docker-musicbrainz-picard#readme

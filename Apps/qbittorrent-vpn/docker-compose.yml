@@ -2,7 +2,7 @@ name: qbittorrent-vpn
 
 services:
   qbittorrent:
-    image: ghcr.io/hotio/qbittorrent:release-5.2.4@sha256:7317b5a12a5658782d4734fc1ca9bcd1d052ee661d0b2e9c90d91bab433f30b4
+    image: ghcr.io/hotio/qbittorrent:release-5.3.1@sha256:75e96a07664580f98d8a30b9342555bef140f407b6354644f28c7d399aad655b
     container_name: qbittorrent-vpn
     # All traffic goes through the Gluetun VPN container — install and
     # configure "Gluetun VPN" from this store first.
@@ -86,12 +86,12 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  # Kept equal to the container image version (release-5.2.4). If this app
+  # Kept equal to the container image version (release-5.3.1). If this app
   # ever needs a store-only change with no new image, bump the patch position
-  # (e.g. 5.2.5) — a "+N" suffix is ignored by semver, and a 4-part version is
+  # (e.g. 5.3.2) — a "+N" suffix is ignored by semver, and a 4-part version is
   # dropped from index.json by IceWhale's official builder.
-  version: "5.2.4"
-  update_at: "2026-10-18"
+  version: "5.3.1"
+  update_at: "2026-12-10"
   website: https://www.qbittorrent.org
   repo: https://github.com/hotio/qbittorrent
   docs: https://hotio.dev/containers/qbittorrent/

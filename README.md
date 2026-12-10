@@ -144,11 +144,11 @@ https://dieppa.co.uk/zimaos-app-store/store/main.zip
 | App | Category | Port | Image |
 | --- | --- | --- | --- |
 | Gluetun VPN | Networking | 8000 (status API, no login by default; also publishes 8181/6881/8888/8388/9091/51413/5030/5031/50300/9117/6789/8989/7878/6767) | `qmcgaw/gluetun:v3.41.3` |
-| Metadata Docker | Media | 5825 | `ghcr.io/jonny-ponny/metadata-docker:1.0.4` |
-| MusicBrainz Picard | Media | 5801 (5800 inside the container) | `jlesage/musicbrainz-picard:v26.10.2` |
-| qBittorrent | Media | 8181 (via Gluetun, same port inside and out) | `ghcr.io/hotio/qbittorrent:release-5.2.4` |
-| Transmission | Media | 9091 (via Gluetun) | `linuxserver/transmission:4.1.3` |
-| slskd | Media | 5030 (via Gluetun) | `slskd/slskd:0.26.1` |
+| Metadata Docker | Media | 5825 | `ghcr.io/jonny-ponny/metadata-docker:1.2.1` |
+| MusicBrainz Picard | Media | 5801 (5800 inside the container) | `jlesage/musicbrainz-picard:v26.12.2` |
+| qBittorrent | Media | 8181 (via Gluetun, same port inside and out) | `ghcr.io/hotio/qbittorrent:release-5.3.1` |
+| Transmission | Media | 9091 (via Gluetun) | `linuxserver/transmission:4.1.4` |
+| slskd | Media | 5030 (via Gluetun) | `slskd/slskd:0.26.2` |
 | Jackett | Media | 9117 (via Gluetun) | `linuxserver/jackett:0.25.126` |
 | NZBGet | Media | 6789 (via Gluetun) | `linuxserver/nzbget:26.3.20261204` |
 | Sonarr | Media | 8989 (via Gluetun) | `linuxserver/sonarr:4.0.20` |

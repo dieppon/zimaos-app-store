@@ -2,7 +2,7 @@ name: slskd-vpn
 
 services:
   slskd:
-    image: slskd/slskd:0.26.1@sha256:85fc466efe1ec2a5fcabbf6aff9775d4030aeccf92e180f853928f7d3fd20e28
+    image: slskd/slskd:0.26.2@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843
     container_name: slskd
     user: "1000:1000"
     # All traffic goes through the Gluetun VPN container — install and
@@ -116,8 +116,8 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "0.26.1"
-  update_at: "2026-10-17"
+  version: "0.26.2"
+  update_at: "2026-12-10"
   website: https://slskd.org
   repo: https://github.com/slskd/slskd
   docs: https://github.com/slskd/slskd#readme
