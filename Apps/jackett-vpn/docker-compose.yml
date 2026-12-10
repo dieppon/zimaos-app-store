@@ -1,0 +1,65 @@
+name: jackett-vpn
+
+services:
+  jackett:
+    image: linuxserver/jackett:0.25.126@sha256:47b6a80c296ab13612541235d5ca44c38d40679804885a787365e0e326d2c090
+    container_name: jackett-vpn
+    # All traffic goes through the Gluetun VPN container — install and
+    # configure "Gluetun VPN" from this store first.
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/jackett-vpn/config
+        target: /config
+    restart: unless-stopped
+    x-casaos:
+      envs:
+        - container: PUID
+          description:
+            en_US: "Container Variable: PUID"
+        - container: PGID
+          description:
+            en_US: "Container Variable: PGID"
+        - container: TZ
+          description:
+            en_US: "Container Variable: TZ"
+      volumes:
+        - container: /config
+          description:
+            en_US: "Jackett configuration and indexer settings"
+
+x-casaos:
+  id: com.dieppon.jackett-vpn
+  main: jackett
+  index: /
+  scheme: http
+  port_map: "9117"
+  icon: https://raw.githubusercontent.com/dieppon/zimaos-app-store/master/Apps/jackett-vpn/icon.png
+  title:
+    en_US: Jackett
+  tagline:
+    en_US: Indexer proxy for Sonarr and Radarr — searches run through your Gluetun VPN tunnel.
+  description:
+    en_US: >-
+      Jackett translates search requests from Sonarr, Radarr and other apps into queries against dozens of torrent and Usenet indexer sites. This package is LinuxServer.io's build, routed through the Gluetun VPN container so every indexer lookup leaves from your VPN address. Because it shares Gluetun's network, the other apps in this stack reach it at http://localhost:9117.
+  tips:
+    before_install:
+      en_US: >-
+        Install and configure "Gluetun VPN" from this store first — this app
+        shares Gluetun's network stack and is unreachable without it. The web UI
+        is published by Gluetun on port 9117. Add your indexers in the web UI, then copy Jackett's API key and Torznab feed URLs into Sonarr and Radarr (use http://localhost:9117 as the host, since they share the VPN network).
+  author: dieppon
+  developer: Jackett
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "0.25.126"
+  update_at: "2026-12-10"
+  website: https://github.com/Jackett/Jackett
+  repo: https://github.com/linuxserver/docker-jackett
+  docs: https://docs.linuxserver.io/images/docker-jackett/

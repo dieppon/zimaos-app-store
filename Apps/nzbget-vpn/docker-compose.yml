@@ -1,0 +1,71 @@
+name: nzbget-vpn
+
+services:
+  nzbget:
+    image: linuxserver/nzbget:26.3.20261204@sha256:4257ff027ce8974cca69a5d8dc7fb562a54c041953b133537569b025b83fd250
+    container_name: nzbget-vpn
+    # All traffic goes through the Gluetun VPN container — install and
+    # configure "Gluetun VPN" from this store first.
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nzbget-vpn/config
+        target: /config
+      - type: bind
+        source: /media/Main-Storage/Downloads/nzbget
+        target: /downloads
+    restart: unless-stopped
+    x-casaos:
+      envs:
+        - container: PUID
+          description:
+            en_US: "Container Variable: PUID"
+        - container: PGID
+          description:
+            en_US: "Container Variable: PGID"
+        - container: TZ
+          description:
+            en_US: "Container Variable: TZ"
+      volumes:
+        - container: /config
+          description:
+            en_US: "NZBGet configuration"
+        - container: /downloads
+          description:
+            en_US: "Where NZBGet saves downloads"
+
+x-casaos:
+  id: com.dieppon.nzbget-vpn
+  main: nzbget
+  index: /
+  scheme: http
+  port_map: "6789"
+  icon: https://raw.githubusercontent.com/dieppon/zimaos-app-store/master/Apps/nzbget-vpn/icon.png
+  title:
+    en_US: NZBGet
+  tagline:
+    en_US: Efficient Usenet downloader — traffic routed through your Gluetun VPN tunnel.
+  description:
+    en_US: >-
+      NZBGet is a fast, lightweight Usenet downloader with a web UI. This package is LinuxServer.io's build, routed through the Gluetun VPN container so all of its traffic leaves from your VPN address. Downloads are saved to your Downloads/nzbget folder.
+  tips:
+    before_install:
+      en_US: >-
+        Install and configure "Gluetun VPN" from this store first — this app
+        shares Gluetun's network stack and is unreachable without it. The web UI
+        is published by Gluetun on port 6789. The web UI login defaults to nzbget / tegbzn6789 — change it straight away, then add your Usenet server under Settings → News-Servers. In Sonarr and Radarr use host localhost, port 6789.
+  author: dieppon
+  developer: NZBGet
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "26.3.20261204"
+  update_at: "2026-12-10"
+  website: https://nzbget.com
+  repo: https://github.com/linuxserver/docker-nzbget
+  docs: https://docs.linuxserver.io/images/docker-nzbget/

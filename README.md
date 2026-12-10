@@ -143,17 +143,22 @@ https://dieppa.co.uk/zimaos-app-store/store/main.zip
 
 | App | Category | Port | Image |
 | --- | --- | --- | --- |
-| Gluetun VPN | Networking | 8000 (status API, no login by default; also publishes 8181/6881/8888/8388/9091/51413/5030/5031/50300) | `qmcgaw/gluetun:v3.41.3` |
+| Gluetun VPN | Networking | 8000 (status API, no login by default; also publishes 8181/6881/8888/8388/9091/51413/5030/5031/50300/9117/6789/8989/7878/6767) | `qmcgaw/gluetun:v3.41.3` |
 | Metadata Docker | Media | 5825 | `ghcr.io/jonny-ponny/metadata-docker:1.0.4` |
 | MusicBrainz Picard | Media | 5801 (5800 inside the container) | `jlesage/musicbrainz-picard:v26.10.2` |
 | qBittorrent | Media | 8181 (via Gluetun, same port inside and out) | `ghcr.io/hotio/qbittorrent:release-5.2.4` |
 | Transmission | Media | 9091 (via Gluetun) | `linuxserver/transmission:4.1.3` |
 | slskd | Media | 5030 (via Gluetun) | `slskd/slskd:0.26.1` |
+| Jackett | Media | 9117 (via Gluetun) | `linuxserver/jackett:0.25.126` |
+| NZBGet | Media | 6789 (via Gluetun) | `linuxserver/nzbget:26.3.20261204` |
+| Sonarr | Media | 8989 (via Gluetun) | `linuxserver/sonarr:4.0.20` |
+| Radarr | Media | 7878 (via Gluetun) | `linuxserver/radarr:7.0.3` |
+| Bazarr | Media | 6767 (via Gluetun) | `linuxserver/bazarr:1.6.2` |
 
-> **VPN stack install order:** Gluetun VPN → Transmission / qBittorrent / slskd.
-> The latter three use `network_mode: container:gluetun`, so Gluetun must be
+> **VPN stack install order:** Gluetun VPN → everything else (Transmission,
+> qBittorrent, slskd, Jackett, NZBGet, Sonarr, Radarr, Bazarr). They all use `network_mode: container:gluetun`, so Gluetun must be
 > installed and configured (WireGuard credentials) first. Whenever Gluetun is
-> recreated (for example by an update), restart those three afterwards: a
+> recreated (for example by an update), restart the chained apps afterwards: a
 > container that shares another container's network namespace ends up in a dead
 > namespace when that container is replaced.
 >
@@ -163,6 +168,16 @@ https://dieppa.co.uk/zimaos-app-store/store/main.zip
 > rejects requests whose Host header port differs from the port it listens on
 > with `Unauthorized`, so it is started with `WEBUI_PORTS=8181/tcp` (hotio
 > forwards that to `qbittorrent-nox --webui-port`).
+
+The Jackett / NZBGet / Sonarr / Radarr / Bazarr set is adapted from
+[sebgl/htpc-download-box](https://github.com/sebgl/htpc-download-box) (without
+Deluge, OpenVPN and Plex). All of them share Gluetun's network namespace, so
+they reach each other at `localhost:<port>` (Jackett 9117, NZBGet 6789,
+qBittorrent 8181, Transmission 9091, Sonarr 8989, Radarr 7878). Download clients keep their own
+`/media/Main-Storage/Downloads/<app>` folders; Sonarr and Radarr mount the parent
+`/media/Main-Storage/Downloads`, so add a Remote Path Mapping per client
+(e.g. `/downloads/` → `/downloads/nzbget/`). Libraries are
+`/media/Main-Storage/Media/Shows` and `/media/Main-Storage/Media/Movies`.
 
 Picard is published on **5801** rather than its usual 5800 because the official
 ZimaOS store's HandBrake app owns 5800; the container itself still serves the

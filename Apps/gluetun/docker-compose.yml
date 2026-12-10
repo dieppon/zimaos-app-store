@@ -75,6 +75,26 @@ services:
       - target: "50300"
         published: "50300"
         protocol: tcp
+      # Opened for Jackett:
+      - target: "9117"
+        published: "9117"
+        protocol: tcp
+      # Opened for NZBGet:
+      - target: "6789"
+        published: "6789"
+        protocol: tcp
+      # Opened for Sonarr:
+      - target: "8989"
+        published: "8989"
+        protocol: tcp
+      # Opened for Radarr:
+      - target: "7878"
+        published: "7878"
+        protocol: tcp
+      # Opened for Bazarr:
+      - target: "6767"
+        published: "6767"
+        protocol: tcp
     restart: unless-stopped
     x-casaos:
       envs:
@@ -137,6 +157,21 @@ services:
         - container: "50300"
           description:
             en_US: "slskd Soulseek listen port (when slskd is chained)"
+        - container: "9117"
+          description:
+            en_US: "Jackett web UI (when Jackett is chained)"
+        - container: "6789"
+          description:
+            en_US: "NZBGet web UI (when NZBGet is chained)"
+        - container: "8989"
+          description:
+            en_US: "Sonarr web UI (when Sonarr is chained)"
+        - container: "7878"
+          description:
+            en_US: "Radarr web UI (when Radarr is chained)"
+        - container: "6767"
+          description:
+            en_US: "Bazarr web UI (when Bazarr is chained)"
 
 x-casaos:
   id: com.dieppon.gluetun-vpn
@@ -159,15 +194,15 @@ x-casaos:
       proxies, and lets other containers share its network connection so all their
       traffic goes through the VPN. This package is preconfigured for a custom
       WireGuard provider and opens the ports needed by the Transmission,
-      qBittorrent and slskd packages in this store. Its built-in control API on
+      qBittorrent, slskd, Jackett, NZBGet, Sonarr, Radarr and Bazarr packages in this store. Its built-in control API on
       port 8000 reports the VPN status and the current public IP.
   tips:
     before_install:
       en_US: >-
         You need WireGuard credentials from your VPN provider (private key, public
         key, addresses, and server endpoint) — fill them in during install. Install
-        and configure this app before installing the Transmission, qBittorrent or
-        slskd packages from this store, which route their traffic through it.
+        and configure this app before installing the Transmission, qBittorrent,
+        slskd, Jackett, NZBGet, Sonarr, Radarr or Bazarr packages from this store, which route their traffic through it.
         Opening this app
         loads the VPN's public IP as JSON from the control API (port 8000 — no
         login needed, the status routes are open on your LAN). Port 8888 is the

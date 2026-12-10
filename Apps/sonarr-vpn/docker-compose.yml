@@ -1,0 +1,77 @@
+name: sonarr-vpn
+
+services:
+  sonarr:
+    image: linuxserver/sonarr:4.0.20@sha256:8f4571cb63ab8f187723a0aa23c9346f5d12b85352e864267e1885ccbafca535
+    container_name: sonarr-vpn
+    # All traffic goes through the Gluetun VPN container — install and
+    # configure "Gluetun VPN" from this store first.
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/sonarr-vpn/config
+        target: /config
+      - type: bind
+        source: /media/Main-Storage/Media/Shows
+        target: /tv
+      - type: bind
+        source: /media/Main-Storage/Downloads
+        target: /downloads
+    restart: unless-stopped
+    x-casaos:
+      envs:
+        - container: PUID
+          description:
+            en_US: "Container Variable: PUID"
+        - container: PGID
+          description:
+            en_US: "Container Variable: PGID"
+        - container: TZ
+          description:
+            en_US: "Container Variable: TZ"
+      volumes:
+        - container: /config
+          description:
+            en_US: "Sonarr configuration and database"
+        - container: /tv
+          description:
+            en_US: "TV library"
+        - container: /downloads
+          description:
+            en_US: "Parent of the download clients' folders (nzbget/, qbittorrent/, transmission/)"
+
+x-casaos:
+  id: com.dieppon.sonarr-vpn
+  main: sonarr
+  index: /
+  scheme: http
+  port_map: "8989"
+  icon: https://raw.githubusercontent.com/dieppon/zimaos-app-store/master/Apps/sonarr-vpn/icon.png
+  title:
+    en_US: Sonarr
+  tagline:
+    en_US: TV series manager and automation — routed through your Gluetun VPN tunnel.
+  description:
+    en_US: >-
+      Sonarr monitors your TV shows, searches your indexers for new episodes and sends them to your download client, then renames and files them into your library. This package is LinuxServer.io's build, routed through the Gluetun VPN container. Reach Jackett, NZBGet, qBittorrent and Transmission from inside Sonarr at localhost with their usual ports.
+  tips:
+    before_install:
+      en_US: >-
+        Install and configure "Gluetun VPN" from this store first — this app
+        shares Gluetun's network stack and is unreachable without it. The web UI
+        is published by Gluetun on port 8989. Use localhost as the host for Jackett (9117), NZBGet (6789), qBittorrent (8181) and Transmission (9091). Set the root folder to /tv. The download clients each mount their own subfolder as /downloads, so add a Remote Path Mapping per client (e.g. /downloads/ → /downloads/nzbget/).
+  author: dieppon
+  developer: Sonarr
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "4.0.20"
+  update_at: "2026-12-10"
+  website: https://sonarr.tv
+  repo: https://github.com/linuxserver/docker-sonarr
+  docs: https://wiki.servarr.com/sonarr
