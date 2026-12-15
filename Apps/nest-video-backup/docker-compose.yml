@@ -1,0 +1,121 @@
+name: nest-video-backup
+
+services:
+  nest-video-backup:
+    # Built from KaitoKid/NestVideoBackup@6fef10a by this repo's
+    # .github/workflows/build-nest-video-backup.yml (upstream ships no image).
+    image: ghcr.io/dieppon/nest-video-backup:1.0.0
+    container_name: nest-video-backup
+    user: "1000:1000"
+    environment:
+      - TIMEZONE=Europe/London
+      - REFRESH_INTERVAL=60
+      - FETCH_RANGE=240
+      - GOOGLE_USERNAME=CHANGE-ME@gmail.com
+      - GOOGLE_MASTER_TOKEN=CHANGE-ME-master-token
+      - CLEANUP_ENABLED=false
+      - MAX_AGE_DAYS=60
+      - MAX_SIZE_MB=100000
+    # The app only reads /config/nest.ini, so write it from the variables above
+    # on every start ($$ stops the compose file from expanding them early).
+    command:
+      - sh
+      - -c
+      - |
+        umask 077
+        cat > /config/nest.ini <<EOF
+        [nest]
+        timezone = $$TIMEZONE
+        refresh_interval = $$REFRESH_INTERVAL
+        fetch_range = $$FETCH_RANGE
+        google_username = $$GOOGLE_USERNAME
+        google_master_token = $$GOOGLE_MASTER_TOKEN
+        cleanup_enabled = $$CLEANUP_ENABLED
+        max_age_days = $$MAX_AGE_DAYS
+        max_size_mb = $$MAX_SIZE_MB
+        EOF
+        exec python main.py
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nest-video-backup/config
+        target: /config
+      - type: bind
+        source: /media/Main-Storage/Media/Nest
+        target: /videos
+    restart: unless-stopped
+    x-casaos:
+      envs:
+        - container: TIMEZONE
+          description:
+            en_US: "Timezone used in clip filenames, e.g. Europe/London"
+        - container: REFRESH_INTERVAL
+          description:
+            en_US: "How often to sync, in minutes"
+        - container: FETCH_RANGE
+          description:
+            en_US: "Minutes of history fetched per sync (240 suits free Nest Aware)"
+        - container: GOOGLE_USERNAME
+          description:
+            en_US: "Google account email that owns the Nest cameras"
+        - container: GOOGLE_MASTER_TOKEN
+          description:
+            en_US: "Google master token (see the install notes for how to get one)"
+        - container: CLEANUP_ENABLED
+          description:
+            en_US: "true to delete the oldest clips once the limits below are hit"
+        - container: MAX_AGE_DAYS
+          description:
+            en_US: "Delete clips older than this many days (only if cleanup is enabled)"
+        - container: MAX_SIZE_MB
+          description:
+            en_US: "Delete oldest clips beyond this total size in MB (only if cleanup is enabled)"
+      volumes:
+        - container: /config
+          description:
+            en_US: "Generated nest.ini (rewritten from the variables on each start)"
+        - container: /videos
+          description:
+            en_US: "Saved clips, organised as camera name/YYYY/MM/DD/*.mp4"
+
+x-casaos:
+  id: com.dieppon.nest-video-backup
+  main: nest-video-backup
+  index: /
+  scheme: http
+  # This app is a headless background sync with no web page.
+  port_map: ""
+  icon: https://raw.githubusercontent.com/dieppon/zimaos-app-store/master/Apps/nest-video-backup/icon.png
+  title:
+    en_US: Nest Video Backup
+  tagline:
+    en_US: Saves your Google Nest camera and doorbell clips to your own storage.
+  description:
+    en_US: >-
+      Nest Video Backup periodically pulls the recent event clips from your
+      Google Nest cameras and doorbells and saves the full-quality MP4s to your
+      server, organised by camera and date, so you keep more than the 60 days
+      Google stores. Optional cleanup removes the oldest clips by age or total
+      size. It has no web interface; check its container log to see syncs.
+  tips:
+    before_install:
+      en_US: >-
+        This uses Google's unofficial, unpublished APIs, so it is for personal
+        use at your own risk and could stop working at any time. You need a
+        Google master token for the account that owns your cameras. Run
+        "docker run --rm -it breph/ha-google-home_get-token" and, if Google
+        rejects it, follow the browser-based method in the project README
+        (github.com/KaitoKid/NestVideoBackup). Treat the token like a password.
+        Enter it and your Google email in the environment variables during
+        install. The app has no web page, so check the container log to
+        confirm it is syncing.
+  author: dieppon
+  developer: KaitoKid
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "1.0.0"
+  update_at: "2026-12-10"
+  website: https://github.com/KaitoKid/NestVideoBackup
+  repo: https://github.com/KaitoKid/NestVideoBackup
+  docs: https://github.com/KaitoKid/NestVideoBackup#readme
