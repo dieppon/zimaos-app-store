@@ -1,0 +1,30 @@
+{
+  "tagline": "Efficient Usenet downloader — traffic routed through your Gluetun VPN tunnel.",
+  "description": "NZBGet is a fast, lightweight Usenet downloader with a web UI. This package is LinuxServer.io's build, routed through the Gluetun VPN container so all of its traffic leaves from your VPN address. Downloads are saved to your Downloads/nzbget folder.",
+  "tips": {
+    "before_install": "Install and configure \"Gluetun VPN\" from this store first — this app shares Gluetun's network stack and is unreachable without it. The web UI is published by Gluetun on port 6789. The web UI login defaults to nzbget / tegbzn6789 — change it straight away, then add your Usenet server under Settings → News-Servers. In Sonarr and Radarr use host localhost, port 6789."
+  },
+  "author": "dieppon",
+  "developer": "NZBGet",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-10",
+  "website": "https://nzbget.com",
+  "repo": "https://github.com/linuxserver/docker-nzbget",
+  "docs": "https://docs.linuxserver.io/images/docker-nzbget/",
+  "title": "NZBGet",
+  "base_url": "https://dieppa.co.uk/zimaos-app-store",
+  "id": "com.dieppon.nzbget-vpn",
+  "version": "26.3.20261204",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 54165316,
+    "arm64": 54721080
+  }
+}

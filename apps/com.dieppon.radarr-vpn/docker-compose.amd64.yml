@@ -1,0 +1,34 @@
+name: radarr-vpn
+
+services:
+  radarr:
+    image: linuxserver/radarr:7.0.3@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda
+    container_name: radarr-vpn
+    # All traffic goes through the Gluetun VPN container — install and
+    # configure "Gluetun VPN" from this store first.
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/radarr-vpn/config
+        target: /config
+      - type: bind
+        source: /media/Main-Storage/Media/Movies
+        target: /movies
+      - type: bind
+        source: /media/Main-Storage/Downloads
+        target: /downloads
+    restart: unless-stopped
+x-casaos:
+  id: com.dieppon.radarr-vpn
+  main: radarr
+  index: /
+  scheme: http
+  port_map: "7878"
+  icon: https://dieppa.co.uk/zimaos-app-store/apps/com.dieppon.radarr-vpn/assets/icon.png
+  title:
+    en_US: Radarr
+  version: "7.0.3"

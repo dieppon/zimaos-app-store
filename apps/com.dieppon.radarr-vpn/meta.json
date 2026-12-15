@@ -1,0 +1,30 @@
+{
+  "tagline": "Movie collection manager and automation — routed through your Gluetun VPN tunnel.",
+  "description": "Radarr monitors for the movies you want, searches your indexers, sends releases to your download client, then renames and files them into your library. This package is LinuxServer.io's build, routed through the Gluetun VPN container. Reach Jackett, NZBGet, qBittorrent and Transmission from inside Radarr at localhost with their usual ports.",
+  "tips": {
+    "before_install": "Install and configure \"Gluetun VPN\" from this store first — this app shares Gluetun's network stack and is unreachable without it. The web UI is published by Gluetun on port 7878. Use localhost as the host for Jackett (9117), NZBGet (6789), qBittorrent (8181) and Transmission (9091). Set the root folder to /movies."
+  },
+  "author": "dieppon",
+  "developer": "Radarr",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-10",
+  "website": "https://radarr.video",
+  "repo": "https://github.com/linuxserver/docker-radarr",
+  "docs": "https://wiki.servarr.com/radarr",
+  "title": "Radarr",
+  "base_url": "https://dieppa.co.uk/zimaos-app-store",
+  "id": "com.dieppon.radarr-vpn",
+  "version": "7.0.3",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 97013681,
+    "arm64": 94692177
+  }
+}

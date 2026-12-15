@@ -1,0 +1,35 @@
+name: bazarr-vpn
+
+services:
+  bazarr:
+    image: linuxserver/bazarr:1.6.2@sha256:0cefde35456b7091f6431186d125f70b979584f1761b88e06656384a8e53fada
+    container_name: bazarr-vpn
+    # All traffic goes through the Gluetun VPN container — install and
+    # configure "Gluetun VPN" from this store first.
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+      - UMASK_SET=022
+    volumes:
+      - type: bind
+        source: /DATA/AppData/bazarr-vpn/config
+        target: /config
+      - type: bind
+        source: /media/Main-Storage/Media/Movies
+        target: /movies
+      - type: bind
+        source: /media/Main-Storage/Media/Shows
+        target: /tv
+    restart: unless-stopped
+x-casaos:
+  id: com.dieppon.bazarr-vpn
+  main: bazarr
+  index: /
+  scheme: http
+  port_map: "6767"
+  icon: https://dieppa.co.uk/zimaos-app-store/apps/com.dieppon.bazarr-vpn/assets/icon.png
+  title:
+    en_US: Bazarr
+  version: "1.6.2"

@@ -1,0 +1,30 @@
+{
+  "tagline": "Saves your Google Nest camera and doorbell clips to your own storage.",
+  "description": "Nest Video Backup periodically pulls the recent event clips from your Google Nest cameras and doorbells and saves the full-quality MP4s to your server, organised by camera and date, so you keep more than the 60 days Google stores. Optional cleanup removes the oldest clips by age or total size. It has no web interface; check its container log to see syncs.",
+  "tips": {
+    "before_install": "This uses Google's unofficial, unpublished APIs, so it is for personal use at your own risk and could stop working at any time. You need a Google master token for the account that owns your cameras. Run \"docker run --rm -it breph/ha-google-home_get-token\" and, if Google rejects it, follow the browser-based method in the project README (github.com/KaitoKid/NestVideoBackup). Treat the token like a password. Enter it and your Google email in the environment variables during install. The app has no web page, so check the container log to confirm it is syncing."
+  },
+  "author": "dieppon",
+  "developer": "KaitoKid",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-10",
+  "website": "https://github.com/KaitoKid/NestVideoBackup",
+  "repo": "https://github.com/KaitoKid/NestVideoBackup",
+  "docs": "https://github.com/KaitoKid/NestVideoBackup#readme",
+  "title": "Nest Video Backup",
+  "base_url": "https://dieppa.co.uk/zimaos-app-store",
+  "id": "com.dieppon.nest-video-backup",
+  "version": "1.0.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}

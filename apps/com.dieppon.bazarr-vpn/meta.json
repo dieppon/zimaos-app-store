@@ -1,0 +1,30 @@
+{
+  "tagline": "Subtitle companion for Sonarr and Radarr — routed through your Gluetun VPN tunnel.",
+  "description": "Bazarr downloads and manages subtitles for the shows and movies tracked by Sonarr and Radarr. This package is LinuxServer.io's build, routed through the Gluetun VPN container so subtitle-provider lookups leave from your VPN address.",
+  "tips": {
+    "before_install": "Install and configure \"Gluetun VPN\" from this store first — this app shares Gluetun's network stack and is unreachable without it. The web UI is published by Gluetun on port 6767. In Settings, connect Sonarr (localhost:8989) and Radarr (localhost:7878) with their API keys, then add subtitle providers."
+  },
+  "author": "dieppon",
+  "developer": "morpheus65535",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-10",
+  "website": "https://www.bazarr.media",
+  "repo": "https://github.com/linuxserver/docker-bazarr",
+  "docs": "https://wiki.bazarr.media",
+  "title": "Bazarr",
+  "base_url": "https://dieppa.co.uk/zimaos-app-store",
+  "id": "com.dieppon.bazarr-vpn",
+  "version": "1.6.2",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 156489940,
+    "arm64": 151725128
+  }
+}

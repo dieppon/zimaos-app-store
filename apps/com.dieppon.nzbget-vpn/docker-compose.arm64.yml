@@ -1,0 +1,31 @@
+name: nzbget-vpn
+
+services:
+  nzbget:
+    image: linuxserver/nzbget:26.3.20261204@sha256:4257ff027ce8974cca69a5d8dc7fb562a54c041953b133537569b025b83fd250
+    container_name: nzbget-vpn
+    # All traffic goes through the Gluetun VPN container — install and
+    # configure "Gluetun VPN" from this store first.
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/nzbget-vpn/config
+        target: /config
+      - type: bind
+        source: /media/Main-Storage/Downloads/nzbget
+        target: /downloads
+    restart: unless-stopped
+x-casaos:
+  id: com.dieppon.nzbget-vpn
+  main: nzbget
+  index: /
+  scheme: http
+  port_map: "6789"
+  icon: https://dieppa.co.uk/zimaos-app-store/apps/com.dieppon.nzbget-vpn/assets/icon.png
+  title:
+    en_US: NZBGet
+  version: "26.3.20261204"

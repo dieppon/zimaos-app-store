@@ -1,0 +1,260 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-15T11:04:25Z",
+  "app_count": 12,
+  "base_url": "https://dieppa.co.uk/zimaos-app-store",
+  "apps": [
+    {
+      "id": "com.dieppon.bazarr-vpn",
+      "title": "Bazarr",
+      "tagline": "Subtitle companion for Sonarr and Radarr — routed through your Gluetun VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "morpheus65535",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.bazarr-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.bazarr-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.bazarr-vpn/meta.json",
+      "content_hash": "f49193d5",
+      "version": "1.6.2"
+    },
+    {
+      "id": "com.dieppon.gluetun-vpn",
+      "title": "Gluetun VPN",
+      "tagline": "VPN client container with a killswitch — route other apps' traffic through the tunnel.",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "dieppon",
+      "developer": "Quentin McGaw",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.gluetun-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.gluetun-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.gluetun-vpn/meta.json",
+      "content_hash": "3b3baf52",
+      "version": "3.41.3"
+    },
+    {
+      "id": "com.dieppon.jackett-vpn",
+      "title": "Jackett",
+      "tagline": "Indexer proxy for Sonarr and Radarr — searches run through your Gluetun VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "Jackett",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.jackett-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.jackett-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.jackett-vpn/meta.json",
+      "content_hash": "f12d6009",
+      "version": "0.25.126"
+    },
+    {
+      "id": "com.dieppon.metadata-docker",
+      "title": "Metadata Docker",
+      "tagline": "Edit FLAC/MP3 metadata, cover art and lyrics for your music library from the browser.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "JonnyPonny",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.metadata-docker/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.metadata-docker/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.metadata-docker/meta.json",
+      "content_hash": "96204903",
+      "version": "1.2.1"
+    },
+    {
+      "id": "com.dieppon.musicbrainz-picard",
+      "title": "MusicBrainz Picard",
+      "tagline": "Music tagger — identify your files and write correct tags and cover art automatically.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "MetaBrainz Foundation",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.musicbrainz-picard/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.musicbrainz-picard/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.musicbrainz-picard/meta.json",
+      "content_hash": "d21b52e3",
+      "version": "26.12.2"
+    },
+    {
+      "id": "com.dieppon.nest-video-backup",
+      "title": "Nest Video Backup",
+      "tagline": "Saves your Google Nest camera and doorbell clips to your own storage.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "KaitoKid",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.nest-video-backup/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.nest-video-backup/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.nest-video-backup/meta.json",
+      "content_hash": "ae624725",
+      "version": "1.0.0"
+    },
+    {
+      "id": "com.dieppon.nzbget-vpn",
+      "title": "NZBGet",
+      "tagline": "Efficient Usenet downloader — traffic routed through your Gluetun VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "NZBGet",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.nzbget-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.nzbget-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.nzbget-vpn/meta.json",
+      "content_hash": "0560ae77",
+      "version": "26.3.20261204"
+    },
+    {
+      "id": "com.dieppon.qbittorrent-vpn",
+      "title": "qBittorrent",
+      "tagline": "Feature-rich BitTorrent client — traffic routed through your Gluetun VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "qBittorrent project",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.qbittorrent-vpn/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.qbittorrent-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.qbittorrent-vpn/meta.json",
+      "content_hash": "62a05135",
+      "version": "5.3.1"
+    },
+    {
+      "id": "com.dieppon.radarr-vpn",
+      "title": "Radarr",
+      "tagline": "Movie collection manager and automation — routed through your Gluetun VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "Radarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.radarr-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.radarr-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.radarr-vpn/meta.json",
+      "content_hash": "47511426",
+      "version": "7.0.3"
+    },
+    {
+      "id": "com.dieppon.slskd-vpn",
+      "title": "slskd",
+      "tagline": "Soulseek client for sharing and downloading music — routed through your VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "slskd",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.slskd-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.slskd-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.slskd-vpn/meta.json",
+      "content_hash": "b54f6c4c",
+      "version": "0.26.2"
+    },
+    {
+      "id": "com.dieppon.sonarr-vpn",
+      "title": "Sonarr",
+      "tagline": "TV series manager and automation — routed through your Gluetun VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "Sonarr",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.sonarr-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.sonarr-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.sonarr-vpn/meta.json",
+      "content_hash": "f36c60b7",
+      "version": "4.0.20"
+    },
+    {
+      "id": "com.dieppon.transmission-vpn",
+      "title": "Transmission",
+      "tagline": "Fast, lightweight BitTorrent client — traffic routed through your Gluetun VPN tunnel.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "dieppon",
+      "developer": "Transmission Project",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.dieppon.transmission-vpn/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.dieppon.transmission-vpn/docker-compose.yml",
+      "meta_url": "/apps/com.dieppon.transmission-vpn/meta.json",
+      "content_hash": "26d15174",
+      "version": "4.1.4"
+    }
+  ]
+}

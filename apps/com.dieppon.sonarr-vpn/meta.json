@@ -1,0 +1,30 @@
+{
+  "tagline": "TV series manager and automation — routed through your Gluetun VPN tunnel.",
+  "description": "Sonarr monitors your TV shows, searches your indexers for new episodes and sends them to your download client, then renames and files them into your library. This package is LinuxServer.io's build, routed through the Gluetun VPN container. Reach Jackett, NZBGet, qBittorrent and Transmission from inside Sonarr at localhost with their usual ports.",
+  "tips": {
+    "before_install": "Install and configure \"Gluetun VPN\" from this store first — this app shares Gluetun's network stack and is unreachable without it. The web UI is published by Gluetun on port 8989. Use localhost as the host for Jackett (9117), NZBGet (6789), qBittorrent (8181) and Transmission (9091). Set the root folder to /tv. The download clients each mount their own subfolder as /downloads, so add a Remote Path Mapping per client (e.g. /downloads/ → /downloads/nzbget/)."
+  },
+  "author": "dieppon",
+  "developer": "Sonarr",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-10",
+  "website": "https://sonarr.tv",
+  "repo": "https://github.com/linuxserver/docker-sonarr",
+  "docs": "https://wiki.servarr.com/sonarr",
+  "title": "Sonarr",
+  "base_url": "https://dieppa.co.uk/zimaos-app-store",
+  "id": "com.dieppon.sonarr-vpn",
+  "version": "4.0.20",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 87869751,
+    "arm64": 85693852
+  }
+}

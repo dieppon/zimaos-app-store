@@ -1,0 +1,34 @@
+name: sonarr-vpn
+
+services:
+  sonarr:
+    image: linuxserver/sonarr:4.0.20@sha256:8f4571cb63ab8f187723a0aa23c9346f5d12b85352e864267e1885ccbafca535
+    container_name: sonarr-vpn
+    # All traffic goes through the Gluetun VPN container — install and
+    # configure "Gluetun VPN" from this store first.
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=$PUID
+      - PGID=$PGID
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/sonarr-vpn/config
+        target: /config
+      - type: bind
+        source: /media/Main-Storage/Media/Shows
+        target: /tv
+      - type: bind
+        source: /media/Main-Storage/Downloads
+        target: /downloads
+    restart: unless-stopped
+x-casaos:
+  id: com.dieppon.sonarr-vpn
+  main: sonarr
+  index: /
+  scheme: http
+  port_map: "8989"
+  icon: https://dieppa.co.uk/zimaos-app-store/apps/com.dieppon.sonarr-vpn/assets/icon.png
+  title:
+    en_US: Sonarr
+  version: "4.0.20"
