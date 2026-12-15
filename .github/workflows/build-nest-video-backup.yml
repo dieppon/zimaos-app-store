@@ -1,0 +1,60 @@
+name: Build Nest Video Backup image
+
+# KaitoKid/NestVideoBackup publishes no container image, so this builds one
+# from a pinned upstream commit and pushes it to GHCR for the
+# Apps/nest-video-backup package. To update the app: change UPSTREAM_REF and
+# VERSION below, run this workflow, then pin the new digest in
+# Apps/nest-video-backup/docker-compose.yml (and bump x-casaos.version).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/build-nest-video-backup.yml
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  UPSTREAM_REPO: KaitoKid/NestVideoBackup
+  UPSTREAM_REF: 6fef10a5cd8c4e001e9b6d55b44136f8cebf92c3
+  VERSION: "1.0.0"
+  IMAGE: ghcr.io/dieppon/nest-video-backup
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout upstream at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: ${{ env.UPSTREAM_REF }}
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.VERSION }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ env.UPSTREAM_REPO }}
+            org.opencontainers.image.revision=${{ env.UPSTREAM_REF }}
+            org.opencontainers.image.licenses=MIT
+
+      - name: Show the digest to pin
+        run: echo "${{ env.IMAGE }}:${{ env.VERSION }}@${{ steps.push.outputs.digest }}" | tee -a "$GITHUB_STEP_SUMMARY"
